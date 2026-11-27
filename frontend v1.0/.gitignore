@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Local env files (nunca subir credenciales ni configuración privada)
+.env
+.env.local
+.env.*.local
+
+# Tests
+playwright-report/
+test-results/
+coverage/
+
+# Misc
+.DS_Store
+*.log
+npm-debug.log*
+
