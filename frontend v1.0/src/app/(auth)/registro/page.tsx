@@ -63,6 +63,8 @@ export default function RegisterPage() {
           </label>
           <input
             id="name"
+            aria-invalid={Boolean(formik.touched.name && formik.errors.name)}
+            aria-describedby={formik.touched.name && formik.errors.name ? 'name-error' : undefined}
             name="name"
             type="text"
             autoComplete="name"
@@ -77,7 +79,7 @@ export default function RegisterPage() {
             placeholder="Tu nombre"
           />
           {formik.touched.name && formik.errors.name && (
-            <p className="mt-1 text-xs text-[#B83B28]">{formik.errors.name}</p>
+            <p id="name-error" role="alert" className="mt-1 text-xs text-[#B83B28]">{formik.errors.name}</p>
           )}
         </div>
 
@@ -90,6 +92,8 @@ export default function RegisterPage() {
           </label>
           <input
             id="email"
+            aria-invalid={Boolean(formik.touched.email && formik.errors.email)}
+            aria-describedby={formik.touched.email && formik.errors.email ? 'email-error' : undefined}
             name="email"
             type="email"
             autoComplete="email"
@@ -104,7 +108,7 @@ export default function RegisterPage() {
             placeholder="nombre@correo.com"
           />
           {formik.touched.email && formik.errors.email && (
-            <p className="mt-1 text-xs text-[#B83B28]">{formik.errors.email}</p>
+            <p id="email-error" role="alert" className="mt-1 text-xs text-[#B83B28]">{formik.errors.email}</p>
           )}
         </div>
 
@@ -117,6 +121,8 @@ export default function RegisterPage() {
           </label>
           <input
             id="password"
+            aria-invalid={Boolean(formik.touched.password && formik.errors.password)}
+            aria-describedby={formik.touched.password && formik.errors.password ? 'password-error' : undefined}
             name="password"
             type="password"
             autoComplete="new-password"
@@ -131,7 +137,7 @@ export default function RegisterPage() {
             placeholder="Mínimo 8 caracteres"
           />
           {formik.touched.password && formik.errors.password ? (
-            <p className="mt-1 text-xs text-[#B83B28]">
+            <p id="password-error" role="alert" className="mt-1 text-xs text-[#B83B28]">
               {formik.errors.password}
             </p>
           ) : (

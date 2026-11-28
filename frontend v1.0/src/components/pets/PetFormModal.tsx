@@ -92,6 +92,8 @@ export function PetFormModal({
           </label>
           <input
             id="pet-name"
+            aria-invalid={Boolean(formik.touched.name && formik.errors.name)}
+            aria-describedby={formik.touched.name && formik.errors.name ? 'pet-name-error' : undefined}
             name="name"
             type="text"
             value={formik.values.name}
@@ -105,7 +107,7 @@ export function PetFormModal({
             placeholder="Ej. Luna"
           />
           {formik.touched.name && formik.errors.name && (
-            <p className="mt-1 text-xs text-[#B83B28]">{formik.errors.name}</p>
+            <p id="pet-name-error" role="alert" className="mt-1 text-xs text-[#B83B28]">{formik.errors.name}</p>
           )}
         </div>
 
@@ -118,6 +120,8 @@ export function PetFormModal({
           </label>
           <select
             id="pet-species"
+            aria-invalid={Boolean(formik.touched.species && formik.errors.species)}
+            aria-describedby={formik.touched.species && formik.errors.species ? 'pet-species-error' : undefined}
             name="species"
             value={formik.values.species}
             onChange={formik.handleChange}
@@ -133,7 +137,7 @@ export function PetFormModal({
             <option value="other">Otro</option>
           </select>
           {formik.touched.species && formik.errors.species && (
-            <p className="mt-1 text-xs text-[#B83B28]">
+            <p id="pet-species-error" role="alert" className="mt-1 text-xs text-[#B83B28]">
               {formik.errors.species}
             </p>
           )}
@@ -148,6 +152,8 @@ export function PetFormModal({
           </label>
           <input
             id="pet-breed"
+            aria-invalid={Boolean(formik.touched.breed && formik.errors.breed)}
+            aria-describedby={formik.touched.breed && formik.errors.breed ? 'pet-breed-error' : undefined}
             name="breed"
             type="text"
             value={formik.values.breed ?? ''}
@@ -157,7 +163,7 @@ export function PetFormModal({
             placeholder="Ej. Labrador"
           />
           {formik.touched.breed && formik.errors.breed && (
-            <p className="mt-1 text-xs text-[#B83B28]">{formik.errors.breed}</p>
+            <p id="pet-breed-error" role="alert" className="mt-1 text-xs text-[#B83B28]">{formik.errors.breed}</p>
           )}
         </div>
 
@@ -171,6 +177,8 @@ export function PetFormModal({
           </label>
           <input
             id="pet-birthDate"
+            aria-invalid={Boolean(formik.touched.birthDate && formik.errors.birthDate)}
+            aria-describedby={formik.touched.birthDate && formik.errors.birthDate ? 'pet-birthDate-error' : undefined}
             name="birthDate"
             type="date"
             value={formik.values.birthDate ?? ''}
@@ -183,7 +191,7 @@ export function PetFormModal({
             }`}
           />
           {formik.touched.birthDate && formik.errors.birthDate && (
-            <p className="mt-1 text-xs text-[#B83B28]">
+            <p id="pet-birthDate-error" role="alert" className="mt-1 text-xs text-[#B83B28]">
               {formik.errors.birthDate}
             </p>
           )}

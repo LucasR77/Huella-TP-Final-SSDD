@@ -1,0 +1,33 @@
+# Ignorar todo en la raíz
+/*
+
+# Excepciones: mantener este .gitignore y las carpetas permitidas
+!.gitignore
+!/frontend v1.0/
+!/emulador recorrido/
+
+# Dependencias y builds (Node / Next.js)
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Variables de entorno y credenciales locales
+.env
+.env.local
+.env.*.local
+.bridge.env
+
+# Python (emulador)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Tests, logs y sistema
+playwright-report/
+test-results/
+coverage/
+*.log
+npm-debug.log*
+.DS_Store

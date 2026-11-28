@@ -62,6 +62,8 @@ export default function LoginPage() {
           </label>
           <input
             id="email"
+            aria-invalid={Boolean(formik.touched.email && formik.errors.email)}
+            aria-describedby={formik.touched.email && formik.errors.email ? 'email-error' : undefined}
             name="email"
             type="email"
             autoComplete="email"
@@ -76,7 +78,7 @@ export default function LoginPage() {
             placeholder="nombre@correo.com"
           />
           {formik.touched.email && formik.errors.email && (
-            <p className="mt-1 text-xs text-[#B83B28]">{formik.errors.email}</p>
+            <p id="email-error" role="alert" className="mt-1 text-xs text-[#B83B28]">{formik.errors.email}</p>
           )}
         </div>
 
@@ -89,6 +91,8 @@ export default function LoginPage() {
           </label>
           <input
             id="password"
+            aria-invalid={Boolean(formik.touched.password && formik.errors.password)}
+            aria-describedby={formik.touched.password && formik.errors.password ? 'password-error' : undefined}
             name="password"
             type="password"
             autoComplete="current-password"
@@ -103,7 +107,7 @@ export default function LoginPage() {
             placeholder="••••••••"
           />
           {formik.touched.password && formik.errors.password && (
-            <p className="mt-1 text-xs text-[#B83B28]">{formik.errors.password}</p>
+            <p id="password-error" role="alert" className="mt-1 text-xs text-[#B83B28]">{formik.errors.password}</p>
           )}
         </div>
 
