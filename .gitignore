@@ -1,33 +1,31 @@
-# Ignorar todo en la raíz
-/*
-
-# Excepciones: mantener este .gitignore y las carpetas permitidas
-!.gitignore
-!/frontend v1.0/
-!/emulador recorrido/
-
-# Dependencias y builds (Node / Next.js)
+# Dependencies & build outputs
 node_modules/
+dist/
 .next/
 out/
 *.tsbuildinfo
+.pio/
+__pycache__/
+*.pyc
 
-# Variables de entorno y credenciales locales
+# Local env files & secrets (nunca subir al repositorio)
 .env
 .env.local
 .env.*.local
 .bridge.env
+requests.http
 
-# Python (emulador)
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-
-# Tests, logs y sistema
+# Tests & coverage
 playwright-report/
 test-results/
 coverage/
+
+# Local docs & reference notes (solo en disco local)
+/docs/
+ovenbird_iot_architecture_spec.md
+apps/frontend/README.md
+
+# Misc
+.DS_Store
 *.log
 npm-debug.log*
-.DS_Store
